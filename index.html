@@ -153,7 +153,9 @@
     #personGlow { transform-box: fill-box; transform-origin: center; }
     .talking #personGlow { animation: halo 1.2s ease-in-out infinite; }
     @keyframes halo { 50% { transform: scale(1.06); opacity: .75; } }
-    .scene .me { filter: drop-shadow(-3px -3px 6px rgba(255,196,107,.22)) drop-shadow(4px 0 8px rgba(177,77,255,.22)); }
+    .scene .me { filter: none; }
+    #personGlow { opacity: 0; transition: opacity .4s; }
+    .talking #personGlow { opacity: 1; }
     .btn-gold { background: #ffc46b; color: #1a1206; box-shadow: 0 10px 30px rgba(255,196,107,.3); }
     @keyframes float { 50% { transform: translateY(-10px); } }
     .hello { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.3rem); display: block; margin-bottom: 6px; letter-spacing: 0; }
