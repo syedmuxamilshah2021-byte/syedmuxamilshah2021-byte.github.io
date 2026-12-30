@@ -28,7 +28,6 @@
     "email": "mailto:syedmuxamilshah2021@gmail.com",
     "telephone": "+923310331124",
     "sameAs": ["https://github.com/syedmuxamilshah2021-byte"],
-    "image": "https://syedmuxamilshah2021-byte.github.io/images/syed-muzamil-shah.jpg",
     "knowsAbout": ["WordPress", "Shopify", "Node.js", "Express", "JavaScript", "REST APIs", "HTML5", "CSS3", "Responsive web design"]
   }
   </script>
@@ -116,8 +115,25 @@
     .ring.r2 { inset: 14%; animation-duration: 28s; animation-direction: reverse; border-style: solid; border-color: rgba(0,229,255,.18); }
     .ring.r3 { inset: 30%; animation-duration: 18s; border-color: rgba(177,77,255,.25); }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .photo { position: absolute; inset: 17%; border-radius: 50%; padding: 5px; background: var(--grad); box-shadow: 0 0 70px rgba(177,77,255,.55), 0 0 130px rgba(0,229,255,.28); animation: float 6s ease-in-out infinite; }
-    .photo img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 4px solid var(--bg); }
+    .visual { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 460px; margin-left: auto; }
+    .bubble { position: relative; width: 100%; min-height: 92px; padding: 16px 20px; border-radius: 18px; background: rgba(18,16,38,.86); border: 1px solid rgba(177,77,255,.45); backdrop-filter: blur(10px); box-shadow: 0 14px 40px rgba(0,0,0,.35); font-size: 1rem; line-height: 1.5; color: var(--ink); z-index: 3; }
+    .bubble::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 18px; height: 18px; margin-left: -9px; background: rgba(18,16,38,.95); border-right: 1px solid rgba(177,77,255,.45); border-bottom: 1px solid rgba(177,77,255,.45); transform: rotate(45deg); }
+    .bubble .who { display: block; font-family: "Space Grotesk", sans-serif; font-size: .8rem; font-weight: 700; color: var(--cyan); margin-bottom: 4px; letter-spacing: .04em; }
+    .bubble .caret { display: inline-block; width: 2px; height: 1em; background: var(--cyan); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    .avatar { position: absolute; inset: 7% 9% 0; animation: float 6s ease-in-out infinite; }
+    .avatar svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 20px 40px rgba(177,77,255,.35)); }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    .avatar .eyes { transform-box: fill-box; transform-origin: center; animation: blinkEye 4.5s infinite; }
+    @keyframes blinkEye { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    .avatar .wave { transform-box: view-box; transform-origin: 292px 352px; animation: wave 2.4s ease-in-out infinite; }
+    @keyframes wave { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-14deg); } 30% { transform: rotate(6deg); } 45% { transform: rotate(-12deg); } 60% { transform: rotate(0); } }
+    .avatar .m-open { opacity: 0; }
+    .avatar.talking .m-open { animation: talk .28s steps(1) infinite; }
+    .avatar.talking .m-closed { animation: talk .28s steps(1) infinite reverse; }
+    @keyframes talk { 0% { opacity: 1; } 50% { opacity: 0; } }
+    .screen-glow { animation: glow 2.6s ease-in-out infinite; }
+    @keyframes glow { 50% { opacity: .55; } }
+    .speak { min-height: 46px; padding: 0 20px; font-size: .95rem; }
     @keyframes float { 50% { transform: translateY(-10px); } }
     .hello { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.3rem); display: block; margin-bottom: 6px; letter-spacing: 0; }
     .hero h1 .name { letter-spacing: .01em; }
@@ -126,14 +142,16 @@
     @keyframes pulse { 50% { transform: scale(1.06); } }
     .chip-float { position: absolute; padding: 10px 14px; border-radius: 12px; background: rgba(18,16,38,.8); border: 1px solid var(--line); backdrop-filter: blur(8px); font-size: .9rem; font-weight: 600; white-space: nowrap; animation: bob 5s ease-in-out infinite; }
     .chip-float i { font-style: normal; margin-right: 6px; }
-    .c1 { top: 6%; left: 8%; } .c2 { top: 20%; right: -2%; animation-delay: -1.5s; } .c3 { bottom: 16%; left: -4%; animation-delay: -3s; } .c4 { bottom: 4%; right: 12%; animation-delay: -2s; }
+    .c1 { top: 4%; left: 0; } .c2 { top: 6%; right: 0; animation-delay: -1.5s; } .c3 { bottom: 30%; left: -8%; animation-delay: -3s; } .c4 { bottom: 34%; right: -8%; animation-delay: -2s; }
     @keyframes bob { 50% { transform: translateY(-14px); } }
     .scroll-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.3); border-radius: 14px; z-index: 2; }
     .scroll-hint::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--cyan); animation: wheel 1.6s infinite; }
     @keyframes wheel { to { transform: translateY(14px); opacity: 0; } }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .orbit { max-width: 280px; margin: 0 auto; order: -1; }
+      .visual { order: -1; margin: 0 auto; }
+      .orbit { max-width: 280px; margin: 0 auto; }
+      .c3 { bottom: 6%; left: -6%; } .c4 { bottom: 6%; right: -6%; }
       .hero { padding-top: 96px; }
       .scroll-hint { display: none; }
     }
@@ -158,13 +176,51 @@
           <div class="stat"><strong data-count="60" data-plus>60+</strong><span>API endpoints</span></div>
         </div>
       </div>
-      <div class="orbit reveal">
+      <div class="visual reveal">
+      <div class="bubble" aria-live="polite"><span class="who">SYED MUZAMIL SHAH</span><span id="sayText">Hi there!</span><span class="caret" aria-hidden="true"></span></div>
+      <div class="orbit">
         <div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div>
-        <div class="photo"><img src="images/syed-muzamil-shah.jpg" alt="Syed Muzamil Shah, full-stack web developer" width="480" height="480"></div>
+        <div class="avatar" id="avatar" role="img" aria-label="Animated developer character waving and introducing Syed Muzamil Shah">
+          <svg viewBox="0 0 400 440" aria-hidden="true">
+            <defs>
+              <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".6" stop-color="#b14dff"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient>
+              <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1a3a"/><stop offset="1" stop-color="#0d0b20"/></linearGradient>
+              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0bf93"/><stop offset="1" stop-color="#d99a6c"/></linearGradient>
+            </defs>
+            <path d="M84 440 C88 362 128 318 200 312 C272 318 312 362 316 440 Z" fill="url(#hood)"/>
+            <path d="M158 318 Q200 352 242 318" fill="none" stroke="#5b21b6" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+            <line x1="186" y1="334" x2="182" y2="372" stroke="#f4f3ff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+            <line x1="214" y1="334" x2="218" y2="372" stroke="#f4f3ff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+            <rect x="183" y="268" width="34" height="50" rx="12" fill="#cf9063"/>
+            <circle cx="132" cy="222" r="14" fill="#e3a679"/><circle cx="268" cy="222" r="14" fill="#e3a679"/>
+            <ellipse cx="200" cy="214" rx="70" ry="78" fill="url(#skin)"/>
+            <path d="M126 210 C116 140 168 112 212 118 C262 124 290 162 274 214 C268 186 246 166 210 166 C176 166 148 180 126 210 Z" fill="#1d1530"/>
+            <path d="M140 190 C150 160 176 150 196 158 C204 146 230 144 246 156 C258 162 266 176 270 196 C256 174 238 170 222 172 C206 168 186 168 168 176 C156 180 146 186 140 190 Z" fill="#1d1530"/><path d="M168 150 C190 132 232 134 252 150" fill="none" stroke="#3b2a5c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M163 192 q15 -9 30 0 M207 192 q15 -9 30 0" fill="none" stroke="#2a1d3d" stroke-width="5" stroke-linecap="round"/>
+            <g class="eyes"><ellipse cx="178" cy="212" rx="7.5" ry="8.5" fill="#1d1530"/><ellipse cx="222" cy="212" rx="7.5" ry="8.5" fill="#1d1530"/><circle cx="181" cy="209" r="2.4" fill="#fff"/><circle cx="225" cy="209" r="2.4" fill="#fff"/></g>
+            <circle cx="160" cy="238" r="10" fill="#ff6b8b" opacity=".25"/><circle cx="240" cy="238" r="10" fill="#ff6b8b" opacity=".25"/>
+            <path d="M200 220 q-7 15 4 17" fill="none" stroke="#b9774c" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M150 236 C156 282 244 282 250 236 C246 292 154 292 150 236 Z" fill="#1d1530" opacity=".18"/>
+            <path class="m-closed" d="M184 252 q16 13 32 0" fill="none" stroke="#7a2e3a" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="m-open"><ellipse cx="200" cy="255" rx="13" ry="10" fill="#4a1626"/><ellipse cx="200" cy="260" rx="8" ry="4" fill="#ff7a8a"/></g>
+            <g class="wave">
+              <path d="M290 352 C314 336 326 304 330 274" fill="none" stroke="url(#hood)" stroke-width="28" stroke-linecap="round"/>
+              <circle cx="332" cy="258" r="17" fill="#e3a679"/>
+              <path d="M322 246 v-16 M331 243 v-19 M340 245 v-16 M348 252 l8 -9" stroke="#e3a679" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <path d="M112 352 C104 366 110 384 126 388" fill="none" stroke="url(#hood)" stroke-width="26" stroke-linecap="round"/>
+            <rect x="118" y="336" width="164" height="96" rx="12" fill="url(#lid)" stroke="#00e5ff" stroke-opacity=".5" stroke-width="2"/>
+            <text class="screen-glow" x="200" y="394" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="30" fill="#00e5ff">&lt;/&gt;</text>
+            <rect x="96" y="428" width="208" height="12" rx="6" fill="#2a2752"/>
+            <circle cx="128" cy="394" r="14" fill="#e3a679"/>
+          </svg>
+        </div>
         <div class="chip-float c1" aria-hidden="true"><i>⚡</i>Custom code</div>
         <div class="chip-float c2" aria-hidden="true"><i>🛒</i>Shopify</div>
         <div class="chip-float c3" aria-hidden="true"><i>🧩</i>WordPress</div>
         <div class="chip-float c4" aria-hidden="true"><i>📱</i>Responsive</div>
+      </div>
+      <button class="btn btn-ghost speak" id="speakBtn" type="button">&#9654; Hear my intro</button>
       </div>
     </div>
     <div class="scroll-hint" aria-hidden="true"></div>
@@ -513,6 +569,53 @@
       threeOk = false;
     }
     if (!threeOk) canvas.style.display = 'none';
+
+    /* ---------- Talking avatar ---------- */
+    (() => {
+      const lines = [
+        "Hi! I'm Syed Muzamil Shah, a freelance web developer from Karachi.",
+        "I build every kind of website: business sites, online stores, booking systems and full web apps.",
+        "Custom code, WordPress or Shopify. Fast, mobile-friendly and ready for Google.",
+        "Got a project in mind? Let's talk on WhatsApp!"
+      ];
+      const out = document.getElementById('sayText'), av = document.getElementById('avatar'), btn = document.getElementById('speakBtn');
+      if (!out || !av) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let i = 0, timer = null, speaking = false;
+      const typeLine = (text, done) => {
+        clearTimeout(timer);
+        if (reduce) { out.textContent = text; done && setTimeout(done, 3500); return; }
+        let c = 0; av.classList.add('talking');
+        const step = () => {
+          out.textContent = text.slice(0, ++c);
+          if (c < text.length) timer = setTimeout(step, 32);
+          else { if (!speaking) av.classList.remove('talking'); done && (timer = setTimeout(done, 2600)); }
+        };
+        step();
+      };
+      const loop = () => { if (speaking) return; typeLine(lines[i], () => { i = (i + 1) % lines.length; loop(); }); };
+      setTimeout(loop, 900);
+      const synth = window.speechSynthesis;
+      if (!btn) return;
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { btn.hidden = true; return; }
+      const stopSpeech = () => { speaking = false; synth.cancel(); av.classList.remove('talking'); btn.innerHTML = '&#9654; Hear my intro'; i = 0; loop(); };
+      btn.addEventListener('click', () => {
+        if (speaking) { stopSpeech(); return; }
+        speaking = true; synth.cancel(); clearTimeout(timer);
+        btn.innerHTML = '&#9632; Stop';
+        const voices = synth.getVoices();
+        const voice = voices.find(v => /en[-_](GB|US|IN)/i.test(v.lang) && /male|david|daniel|google uk english male|ravi/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang));
+        lines.forEach((text, n) => {
+          const u = new SpeechSynthesisUtterance(text);
+          if (voice) u.voice = voice;
+          u.rate = 1; u.pitch = 1;
+          u.onstart = () => { av.classList.add('talking'); typeLine(text); };
+          u.onend = () => { if (n === lines.length - 1) stopSpeech(); };
+          u.onerror = () => { if (n === lines.length - 1 || !speaking) stopSpeech(); };
+          synth.speak(u);
+        });
+      });
+    })();
 
     /* ---------- Typing roles ---------- */
     const roles = ['Full-Stack Web Developer', 'WordPress & Shopify Developer', 'E-commerce Website Builder', 'I build any website you need'];
