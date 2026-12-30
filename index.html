@@ -153,6 +153,7 @@
     #personGlow { transform-box: fill-box; transform-origin: center; }
     .talking #personGlow { animation: halo 1.2s ease-in-out infinite; }
     @keyframes halo { 50% { transform: scale(1.06); opacity: .75; } }
+    .scene .me { filter: drop-shadow(-3px -3px 6px rgba(255,196,107,.22)) drop-shadow(4px 0 8px rgba(177,77,255,.22)); }
     .btn-gold { background: #ffc46b; color: #1a1206; box-shadow: 0 10px 30px rgba(255,196,107,.3); }
     @keyframes float { 50% { transform: translateY(-10px); } }
     .hello { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.3rem); display: block; margin-bottom: 6px; letter-spacing: 0; }
@@ -230,7 +231,7 @@
           <!-- character -->
           <ellipse id="personGlow" cx="150" cy="300" rx="150" ry="190" fill="url(#halo)"/>
           <g id="person" class="breathe">
-            <image href="images/muzamil-cutout.webp" x="-6" y="96" width="320" height="409" preserveAspectRatio="xMidYMax meet"/>
+            <image class="me" href="images/muzamil-cutout.webp" x="-22" y="74" width="346" height="442" preserveAspectRatio="xMidYMax meet"/>
           </g>
           <g class="eq" transform="translate(262 120)" aria-hidden="true"><rect x="0" y="10" width="5" height="20" rx="2.5"/><rect x="9" y="4" width="5" height="32" rx="2.5"/><rect x="18" y="12" width="5" height="16" rx="2.5"/><rect x="27" y="6" width="5" height="28" rx="2.5"/></g>
         </svg>
