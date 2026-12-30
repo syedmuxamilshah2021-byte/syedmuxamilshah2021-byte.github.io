@@ -610,6 +610,7 @@
       const show = n => { cap.textContent = lines[n]; cap.classList.add('on'); scene.classList.add('talking'); };
       const stop = () => {
         playing = false; run++; timers.forEach(clearTimeout); timers = [];
+        if (player) { try { player.pause(); } catch (e) {} player = null; }
         try { synth && synth.cancel(); } catch (e) {}
         scene.classList.remove('talking'); cap.classList.remove('on');
         btn.classList.remove('playing'); btn.setAttribute('aria-pressed', 'false');
@@ -645,12 +646,29 @@
         });
         timers.push(setTimeout(() => { if (id === run && !started) { synth.cancel(); timed(id); } }, 1500));
       };
+      const clips = ['images/intro-1.mp3', 'images/intro-2.mp3', 'images/intro-3.mp3', 'images/intro-4.mp3'];
+      const durs = [5.76, 7.68, 6.19, 6.41], totalDur = durs.reduce((a, b) => a + b, 0);
+      let player = null;
+      const audio = (id) => {          /* recorded natural voice; falls back to the browser voice */
+        const playN = n => {
+          if (id !== run) return;
+          if (n >= clips.length) { stop(); return; }
+          show(n);
+          player = new Audio(clips[n]); player.preload = 'auto';
+          const doneBefore = durs.slice(0, n).reduce((a, b) => a + b, 0);
+          player.ontimeupdate = () => { if (id === run) setProgress((doneBefore + player.currentTime) / totalDur); };
+          player.onended = () => playN(n + 1);
+          player.onerror = () => { if (id !== run) return; player = null; if (synth && typeof SpeechSynthesisUtterance !== 'undefined') spoken(id); else timed(id); };
+          const pr = player.play(); if (pr && pr.catch) pr.catch(() => player && player.onerror && player.onerror());
+        };
+        playN(0);
+      };
       btn.addEventListener('click', () => {
         if (playing) { stop(); return; }
         stop(); playing = true; const id = run;
         btn.classList.add('playing'); btn.setAttribute('aria-pressed', 'true');
         label.textContent = 'Stop'; icon.innerHTML = STOP;
-        if (synth && typeof SpeechSynthesisUtterance !== 'undefined') spoken(id); else timed(id);
+        audio(id);
       });
     })();
 
