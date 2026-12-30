@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://syedmuxamilshah2021-byte.github.io/sitemap.xml
