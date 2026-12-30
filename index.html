@@ -28,7 +28,8 @@
     "email": "mailto:syedmuxamilshah2021@gmail.com",
     "telephone": "+923310331124",
     "sameAs": ["https://github.com/syedmuxamilshah2021-byte"],
-    "knowsAbout": ["Node.js", "Express", "JavaScript", "REST APIs", "HTML5", "CSS3", "Responsive web design"]
+    "image": "https://syedmuxamilshah2021-byte.github.io/images/syed-muzamil-shah.jpg",
+    "knowsAbout": ["WordPress", "Shopify", "Node.js", "Express", "JavaScript", "REST APIs", "HTML5", "CSS3", "Responsive web design"]
   }
   </script>
   <style>
@@ -115,8 +116,13 @@
     .ring.r2 { inset: 14%; animation-duration: 28s; animation-direction: reverse; border-style: solid; border-color: rgba(0,229,255,.18); }
     .ring.r3 { inset: 30%; animation-duration: 18s; border-color: rgba(177,77,255,.25); }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .core { position: absolute; inset: 38%; border-radius: 50%; background: var(--grad); filter: blur(2px); box-shadow: 0 0 80px rgba(177,77,255,.7), 0 0 140px rgba(0,229,255,.35); display: grid; place-items: center; animation: pulse 4s ease-in-out infinite; }
-    .core b { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.4rem, 3vw, 2.2rem); color: #07060f; filter: none; }
+    .photo { position: absolute; inset: 17%; border-radius: 50%; padding: 5px; background: var(--grad); box-shadow: 0 0 70px rgba(177,77,255,.55), 0 0 130px rgba(0,229,255,.28); animation: float 6s ease-in-out infinite; }
+    .photo img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 4px solid var(--bg); }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    .hello { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.3rem); display: block; margin-bottom: 6px; letter-spacing: 0; }
+    .hero h1 .name { letter-spacing: .01em; }
+    .can { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+    .can li { font-size: .85rem; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--ink); }
     @keyframes pulse { 50% { transform: scale(1.06); } }
     .chip-float { position: absolute; padding: 10px 14px; border-radius: 12px; background: rgba(18,16,38,.8); border: 1px solid var(--line); backdrop-filter: blur(8px); font-size: .9rem; font-weight: 600; white-space: nowrap; animation: bob 5s ease-in-out infinite; }
     .chip-float i { font-style: normal; margin-right: 6px; }
@@ -127,7 +133,8 @@
     @keyframes wheel { to { transform: translateY(14px); opacity: 0; } }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .orbit { max-width: 320px; margin: 10px auto 0; }
+      .orbit { max-width: 280px; margin: 0 auto; order: -1; }
+      .hero { padding-top: 96px; }
       .scroll-hint { display: none; }
     }
   </style>
@@ -135,9 +142,12 @@
     <div class="wrap hero-grid">
       <div>
         <span class="badge reveal"><span class="dot"></span>Available for freelance projects</span>
-        <h1 class="reveal">Hi, I'm <span class="name grad">Syed Muzamil Shah</span></h1>
+        <h1 class="reveal"><span class="hello">Hi, I'm</span><span class="name grad">SYED MUZAMIL SHAH</span></h1>
         <div class="role reveal" aria-live="polite"><span id="typed">Full-Stack Web Developer</span><span class="cursor"></span></div>
-        <p class="reveal">I build complete web applications, from the REST API and database to fast, responsive, multi-page frontends. Scroll down and try my live projects right here on this page.</p>
+        <p class="reveal">I'm a freelance web developer from Karachi with 4+ years of experience. I build every kind of website: business and company sites, online stores, booking systems, dashboards and complete web applications, custom coded or on WordPress and Shopify. Fast, mobile-friendly and ready for Google.</p>
+        <ul class="can reveal" aria-label="What I build">
+          <li>Business websites</li><li>E-commerce stores</li><li>WordPress</li><li>Shopify</li><li>Custom web apps</li><li>Landing pages</li><li>Booking systems</li><li>SEO-ready pages</li>
+        </ul>
         <div class="actions reveal">
           <a class="btn btn-glow" href="#projects">Explore My Projects &rarr;</a>
           <a class="btn btn-ghost" href="https://wa.me/923310331124?text=Hi%20Muzamil%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">Chat on WhatsApp</a>
@@ -148,13 +158,13 @@
           <div class="stat"><strong data-count="60" data-plus>60+</strong><span>API endpoints</span></div>
         </div>
       </div>
-      <div class="orbit reveal" aria-hidden="true">
-        <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
-        <div class="core"><b>&lt;/&gt;</b></div>
-        <div class="chip-float c1"><i>⚡</i>Node.js</div>
-        <div class="chip-float c2"><i>🚀</i>Express API</div>
-        <div class="chip-float c3"><i>✨</i>JavaScript</div>
-        <div class="chip-float c4"><i>📱</i>Responsive</div>
+      <div class="orbit reveal">
+        <div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div>
+        <div class="photo"><img src="images/syed-muzamil-shah.jpg" alt="Syed Muzamil Shah, full-stack web developer" width="480" height="480"></div>
+        <div class="chip-float c1" aria-hidden="true"><i>⚡</i>Custom code</div>
+        <div class="chip-float c2" aria-hidden="true"><i>🛒</i>Shopify</div>
+        <div class="chip-float c3" aria-hidden="true"><i>🧩</i>WordPress</div>
+        <div class="chip-float c4" aria-hidden="true"><i>📱</i>Responsive</div>
       </div>
     </div>
     <div class="scroll-hint" aria-hidden="true"></div>
@@ -505,7 +515,7 @@
     if (!threeOk) canvas.style.display = 'none';
 
     /* ---------- Typing roles ---------- */
-    const roles = ['Full-Stack Web Developer', 'Node.js & Express Developer', 'Frontend Developer', 'I turn ideas into live websites'];
+    const roles = ['Full-Stack Web Developer', 'WordPress & Shopify Developer', 'E-commerce Website Builder', 'I build any website you need'];
     const typed = document.getElementById('typed');
     if (!reduceMotion) {
       let r = 0, c = roles[0].length, del = true;
