@@ -115,25 +115,38 @@
     .ring.r2 { inset: 14%; animation-duration: 28s; animation-direction: reverse; border-style: solid; border-color: rgba(0,229,255,.18); }
     .ring.r3 { inset: 30%; animation-duration: 18s; border-color: rgba(177,77,255,.25); }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .visual { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 460px; margin-left: auto; }
-    .bubble { position: relative; width: 100%; min-height: 92px; padding: 16px 20px; border-radius: 18px; background: rgba(18,16,38,.86); border: 1px solid rgba(177,77,255,.45); backdrop-filter: blur(10px); box-shadow: 0 14px 40px rgba(0,0,0,.35); font-size: 1rem; line-height: 1.5; color: var(--ink); z-index: 3; }
-    .bubble::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 18px; height: 18px; margin-left: -9px; background: rgba(18,16,38,.95); border-right: 1px solid rgba(177,77,255,.45); border-bottom: 1px solid rgba(177,77,255,.45); transform: rotate(45deg); }
-    .bubble .who { display: block; font-family: "Space Grotesk", sans-serif; font-size: .8rem; font-weight: 700; color: var(--cyan); margin-bottom: 4px; letter-spacing: .04em; }
-    .bubble .caret { display: inline-block; width: 2px; height: 1em; background: var(--cyan); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
-    .avatar { position: absolute; inset: 7% 9% 0; animation: float 6s ease-in-out infinite; }
-    .avatar svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 20px 40px rgba(177,77,255,.35)); }
-    @keyframes float { 50% { transform: translateY(-10px); } }
-    .avatar .eyes { transform-box: fill-box; transform-origin: center; animation: blinkEye 4.5s infinite; }
+    .hero .kick { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: #ffc46b; font-size: clamp(.95rem, 1.6vw, 1.1rem); margin: 20px 0 0; }
+    .hero .lead { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.2; color: var(--ink); margin: 0 0 16px; max-width: 560px; }
+    .scene { position: relative; width: 100%; max-width: 620px; margin-left: auto; aspect-ratio: 560 / 520; }
+    .scene svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .scene .chip-float { z-index: 2; }
+    .s1 { top: 2%; left: 4%; } .s2 { top: 6%; right: 2%; animation-delay: -2s; } .s3 { bottom: 26%; left: -2%; animation-delay: -3.5s; }
+    .eyes { transform-box: fill-box; transform-origin: center; animation: blinkEye 4.5s infinite; }
     @keyframes blinkEye { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-    .avatar .wave { transform-box: view-box; transform-origin: 292px 352px; animation: wave 2.4s ease-in-out infinite; }
-    @keyframes wave { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-14deg); } 30% { transform: rotate(6deg); } 45% { transform: rotate(-12deg); } 60% { transform: rotate(0); } }
-    .avatar .m-open { opacity: 0; }
-    .avatar.talking .m-open { animation: talk .28s steps(1) infinite; }
-    .avatar.talking .m-closed { animation: talk .28s steps(1) infinite reverse; }
+    .wave { transform-box: view-box; transform-origin: 208px 228px; animation: wave 6s ease-in-out infinite; }
+    .talking .wave { animation-duration: 2.4s; }
+    @keyframes wave { 0%, 100% { transform: rotate(0); } 8% { transform: rotate(-14deg); } 16% { transform: rotate(6deg); } 24% { transform: rotate(-12deg); } 32% { transform: rotate(0); } }
+    .breathe { transform-box: view-box; transform-origin: 150px 500px; animation: breathe 4s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.012); } }
+    .m-open { opacity: 0; }
+    .talking .m-open { animation: talk .26s steps(1) infinite; }
+    .talking .m-closed { animation: talk .26s steps(1) infinite reverse; }
     @keyframes talk { 0% { opacity: 1; } 50% { opacity: 0; } }
-    .screen-glow { animation: glow 2.6s ease-in-out infinite; }
-    @keyframes glow { 50% { opacity: .55; } }
-    .speak { min-height: 46px; padding: 0 20px; font-size: .95rem; }
+    .flick { animation: flick 3.2s ease-in-out infinite; }
+    @keyframes flick { 50% { opacity: .6; } }
+    .captions { position: absolute; left: 6%; right: 6%; bottom: 3%; padding: 12px 16px; border-radius: 14px; background: rgba(7,6,15,.82); border: 1px solid rgba(255,196,107,.35); backdrop-filter: blur(8px); font-size: .98rem; line-height: 1.45; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s; pointer-events: none; z-index: 3; }
+    .captions.on { opacity: 1; transform: none; }
+    .introduce { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 4px 22px 4px 4px; border-radius: 99px; border: 1px solid rgba(255,196,107,.55); background: rgba(255,196,107,.06); color: var(--ink); font: 600 1rem Inter, sans-serif; cursor: pointer; transition: transform .2s, border-color .2s, background .2s; }
+    .introduce:hover { transform: translateY(-3px); background: rgba(255,196,107,.12); }
+    .introduce .disc { position: relative; width: 46px; height: 46px; border-radius: 50%; background: #ffc46b; color: #1a1206; display: grid; place-items: center; flex: none; }
+    .introduce .ringp { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); }
+    .introduce .ringp circle { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s linear; }
+    .introduce .dots { display: inline-flex; gap: 3px; }
+    .introduce .dots i { width: 4px; height: 4px; border-radius: 50%; background: #ffc46b; opacity: .7; }
+    .introduce.playing .dots i { animation: eq .8s ease-in-out infinite; }
+    .introduce.playing .dots i:nth-child(2) { animation-delay: .1s; } .introduce.playing .dots i:nth-child(3) { animation-delay: .2s; } .introduce.playing .dots i:nth-child(4) { animation-delay: .3s; }
+    @keyframes eq { 50% { transform: translateY(-5px); opacity: 1; } }
+    .btn-gold { background: #ffc46b; color: #1a1206; box-shadow: 0 10px 30px rgba(255,196,107,.3); }
     @keyframes float { 50% { transform: translateY(-10px); } }
     .hello { font-family: "Space Grotesk", sans-serif; font-weight: 600; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.3rem); display: block; margin-bottom: 6px; letter-spacing: 0; }
     .hero h1 .name { letter-spacing: .01em; }
@@ -149,9 +162,7 @@
     @keyframes wheel { to { transform: translateY(14px); opacity: 0; } }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .visual { order: -1; margin: 0 auto; }
-      .orbit { max-width: 280px; margin: 0 auto; }
-      .c3 { bottom: 6%; left: -6%; } .c4 { bottom: 6%; right: -6%; }
+      .scene { order: -1; margin: 0 auto; max-width: 440px; }
       .hero { padding-top: 96px; }
       .scroll-hint { display: none; }
     }
@@ -160,15 +171,18 @@
     <div class="wrap hero-grid">
       <div>
         <span class="badge reveal"><span class="dot"></span>Available for freelance projects</span>
-        <h1 class="reveal"><span class="hello">Hi, I'm</span><span class="name grad">SYED MUZAMIL SHAH</span></h1>
+        <p class="kick reveal">Freelance web developer in Karachi</p>
+        <h1 class="reveal"><span class="name grad">SYED MUZAMIL SHAH</span></h1>
+        <p class="lead reveal">I build websites that turn visitors into customers.</p>
         <div class="role reveal" aria-live="polite"><span id="typed">Full-Stack Web Developer</span><span class="cursor"></span></div>
-        <p class="reveal">I'm a freelance web developer from Karachi with 4+ years of experience. I build every kind of website: business and company sites, online stores, booking systems, dashboards and complete web applications, custom coded or on WordPress and Shopify. Fast, mobile-friendly and ready for Google.</p>
-        <ul class="can reveal" aria-label="What I build">
-          <li>Business websites</li><li>E-commerce stores</li><li>WordPress</li><li>Shopify</li><li>Custom web apps</li><li>Landing pages</li><li>Booking systems</li><li>SEO-ready pages</li>
-        </ul>
+        <p class="reveal">Business sites, online stores, booking systems and complete web apps, custom coded or on WordPress and Shopify. 4+ years of experience, fast on every phone and ready for Google.</p>
         <div class="actions reveal">
-          <a class="btn btn-glow" href="#projects">Explore My Projects &rarr;</a>
-          <a class="btn btn-ghost" href="https://wa.me/923310331124?text=Hi%20Muzamil%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <button class="introduce" id="introBtn" type="button" aria-pressed="false">
+            <span class="disc"><svg class="ringp" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1" id="introRing"/></svg><svg id="introIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7Z"/></svg></span>
+            <span id="introLabel">Introduce</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <a class="btn btn-gold" href="https://wa.me/923310331124?text=Hi%20Muzamil%2C%20I%20want%20to%20start%20a%20project" target="_blank" rel="noopener">Start a Project</a>
+          <a class="btn btn-ghost" href="#projects">View My Work</a>
         </div>
         <div class="stats reveal">
           <div class="stat"><strong data-count="6">6</strong><span>Live projects</span></div>
@@ -176,51 +190,73 @@
           <div class="stat"><strong data-count="60" data-plus>60+</strong><span>API endpoints</span></div>
         </div>
       </div>
-      <div class="visual reveal">
-      <div class="bubble" aria-live="polite"><span class="who">SYED MUZAMIL SHAH</span><span id="sayText">Hi there!</span><span class="caret" aria-hidden="true"></span></div>
-      <div class="orbit">
-        <div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div>
-        <div class="avatar" id="avatar" role="img" aria-label="Animated developer character waving and introducing Syed Muzamil Shah">
-          <svg viewBox="0 0 400 440" aria-hidden="true">
-            <defs>
-              <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".6" stop-color="#b14dff"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient>
-              <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1a3a"/><stop offset="1" stop-color="#0d0b20"/></linearGradient>
-              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0bf93"/><stop offset="1" stop-color="#d99a6c"/></linearGradient>
-            </defs>
-            <path d="M84 440 C88 362 128 318 200 312 C272 318 312 362 316 440 Z" fill="url(#hood)"/>
-            <path d="M158 318 Q200 352 242 318" fill="none" stroke="#5b21b6" stroke-width="6" stroke-linecap="round" opacity=".7"/>
-            <line x1="186" y1="334" x2="182" y2="372" stroke="#f4f3ff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-            <line x1="214" y1="334" x2="218" y2="372" stroke="#f4f3ff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-            <rect x="183" y="268" width="34" height="50" rx="12" fill="#cf9063"/>
-            <circle cx="132" cy="222" r="14" fill="#e3a679"/><circle cx="268" cy="222" r="14" fill="#e3a679"/>
-            <ellipse cx="200" cy="214" rx="70" ry="78" fill="url(#skin)"/>
-            <path d="M126 210 C116 140 168 112 212 118 C262 124 290 162 274 214 C268 186 246 166 210 166 C176 166 148 180 126 210 Z" fill="#1d1530"/>
-            <path d="M140 190 C150 160 176 150 196 158 C204 146 230 144 246 156 C258 162 266 176 270 196 C256 174 238 170 222 172 C206 168 186 168 168 176 C156 180 146 186 140 190 Z" fill="#1d1530"/><path d="M168 150 C190 132 232 134 252 150" fill="none" stroke="#3b2a5c" stroke-width="5" stroke-linecap="round"/>
-            <path d="M163 192 q15 -9 30 0 M207 192 q15 -9 30 0" fill="none" stroke="#2a1d3d" stroke-width="5" stroke-linecap="round"/>
-            <g class="eyes"><ellipse cx="178" cy="212" rx="7.5" ry="8.5" fill="#1d1530"/><ellipse cx="222" cy="212" rx="7.5" ry="8.5" fill="#1d1530"/><circle cx="181" cy="209" r="2.4" fill="#fff"/><circle cx="225" cy="209" r="2.4" fill="#fff"/></g>
-            <circle cx="160" cy="238" r="10" fill="#ff6b8b" opacity=".25"/><circle cx="240" cy="238" r="10" fill="#ff6b8b" opacity=".25"/>
-            <path d="M200 220 q-7 15 4 17" fill="none" stroke="#b9774c" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M150 236 C156 282 244 282 250 236 C246 292 154 292 150 236 Z" fill="#1d1530" opacity=".18"/>
-            <path class="m-closed" d="M184 252 q16 13 32 0" fill="none" stroke="#7a2e3a" stroke-width="4.5" stroke-linecap="round"/>
-            <g class="m-open"><ellipse cx="200" cy="255" rx="13" ry="10" fill="#4a1626"/><ellipse cx="200" cy="260" rx="8" ry="4" fill="#ff7a8a"/></g>
-            <g class="wave">
-              <path d="M290 352 C314 336 326 304 330 274" fill="none" stroke="url(#hood)" stroke-width="28" stroke-linecap="round"/>
-              <circle cx="332" cy="258" r="17" fill="#e3a679"/>
-              <path d="M322 246 v-16 M331 243 v-19 M340 245 v-16 M348 252 l8 -9" stroke="#e3a679" stroke-width="8" stroke-linecap="round"/>
+      <div class="scene reveal" id="scene" role="img" aria-label="Illustrated developer standing next to a desk with a monitor showing the name Syed Muzamil Shah">
+        <svg viewBox="0 0 560 520" aria-hidden="true">
+          <defs>
+            <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2745"/><stop offset="1" stop-color="#14122a"/></linearGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0bf93"/><stop offset="1" stop-color="#d99a6c"/></linearGradient>
+            <linearGradient id="strip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc46b" stop-opacity="0"/><stop offset=".5" stop-color="#ffc46b" stop-opacity=".9"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></linearGradient>
+            <linearGradient id="nameLine" x1="0" x2="1"><stop offset="0" stop-color="#ffc46b" stop-opacity="0"/><stop offset=".5" stop-color="#ffc46b"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></linearGradient>
+            <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc46b" stop-opacity=".35"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect class="flick" x="352" y="0" width="5" height="330" fill="url(#strip)"/>
+          <rect class="flick" x="478" y="10" width="5" height="320" fill="url(#strip)" style="animation-delay:-1.6s"/>
+          <ellipse cx="420" cy="360" rx="170" ry="40" fill="url(#pool)"/>
+          <!-- desk -->
+          <rect x="232" y="352" width="328" height="14" rx="4" fill="#1b1830"/>
+          <rect x="232" y="364" width="328" height="3" fill="#ffc46b" opacity=".55"/>
+          <rect x="250" y="366" width="10" height="150" fill="#14122a"/><rect x="536" y="366" width="10" height="150" fill="#14122a"/>
+          <!-- monitor -->
+          <rect x="288" y="150" width="222" height="150" rx="12" fill="#0b0a18" stroke="#3a3660" stroke-width="3"/>
+          <text x="399" y="228" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="21" fill="#f4f3ff">Syed Muzamil Shah</text>
+          <rect class="flick" x="329" y="242" width="140" height="2.5" fill="url(#nameLine)"/>
+          <text x="399" y="266" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#a8a6c4" letter-spacing="2">WEB DEVELOPER</text>
+          <rect x="389" y="300" width="20" height="34" fill="#2a2752"/><rect x="361" y="332" width="76" height="8" rx="4" fill="#2a2752"/>
+          <!-- laptop -->
+          <path d="M446 304 L532 304 L540 348 L438 348 Z" fill="#0b0a18" stroke="#3a3660" stroke-width="2"/>
+          <text x="489" y="330" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="9" fill="#f4f3ff">Syed Muzamil Shah</text>
+          <rect x="430" y="348" width="118" height="5" rx="2" fill="#2a2752"/>
+          <!-- lamp & plant -->
+          <path d="M553 352 L553 236 L536 218" fill="none" stroke="#3a3660" stroke-width="4" stroke-linecap="round"/>
+          <path d="M516 212 Q534 194 552 212 Z" fill="#2a2752"/><ellipse class="flick" cx="534" cy="214" rx="18" ry="5" fill="#ffc46b" opacity=".8"/>
+          <rect x="262" y="318" width="30" height="34" rx="5" fill="#2a2752"/>
+          <path d="M277 320 C268 296 254 292 250 280 C266 284 274 296 277 306 C280 290 286 280 298 274 C296 290 286 302 277 320 Z" fill="#2bd47d" opacity=".85"/>
+          <!-- character -->
+          <g id="person" class="breathe">
+            <ellipse cx="150" cy="510" rx="70" ry="8" fill="#000" opacity=".35"/>
+            <path d="M98 398 L202 398 L198 504 L164 504 L152 432 L140 504 L104 504 Z" fill="#100e22"/>
+            <ellipse cx="122" cy="506" rx="22" ry="7" fill="#05040c"/><ellipse cx="182" cy="506" rx="22" ry="7" fill="#05040c"/>
+            <path d="M92 230 C78 290 82 340 98 378" fill="none" stroke="url(#jacket)" stroke-width="28" stroke-linecap="round"/>
+            <circle cx="100" cy="388" r="13" fill="#e3a679"/>
+            <path d="M86 402 C82 300 92 222 150 200 C208 222 218 300 214 402 Z" fill="url(#jacket)"/>
+            <path d="M134 200 L150 262 L166 200 Z" fill="#f4f3ff"/>
+            <path d="M134 200 L150 262 L128 236 Z M166 200 L150 262 L172 236 Z" fill="#0e0c1e"/>
+            <circle cx="150" cy="300" r="3" fill="#3a3660"/><circle cx="150" cy="330" r="3" fill="#3a3660"/>
+            <g transform="translate(-10 -56) scale(.8)">
+              <rect x="183" y="268" width="34" height="50" rx="12" fill="#cf9063"/>
+              <circle cx="132" cy="222" r="14" fill="#e3a679"/><circle cx="268" cy="222" r="14" fill="#e3a679"/>
+              <ellipse cx="200" cy="214" rx="70" ry="78" fill="url(#skin)"/>
+              <path d="M126 210 C116 140 168 112 212 118 C262 124 290 162 274 214 C268 186 246 166 210 166 C176 166 148 180 126 210 Z" fill="#1d1530"/>
+              <path d="M140 190 C150 160 176 150 196 158 C204 146 230 144 246 156 C258 162 266 176 270 196 C256 174 238 170 222 172 C206 168 186 168 168 176 C156 180 146 186 140 190 Z" fill="#1d1530"/>
+              <path d="M163 192 q15 -9 30 0 M207 192 q15 -9 30 0" fill="none" stroke="#2a1d3d" stroke-width="5" stroke-linecap="round"/>
+              <g class="eyes"><ellipse cx="178" cy="212" rx="7.5" ry="8.5" fill="#1d1530"/><ellipse cx="222" cy="212" rx="7.5" ry="8.5" fill="#1d1530"/><circle cx="181" cy="209" r="2.4" fill="#fff"/><circle cx="225" cy="209" r="2.4" fill="#fff"/></g>
+              <circle cx="160" cy="238" r="10" fill="#ff6b8b" opacity=".22"/><circle cx="240" cy="238" r="10" fill="#ff6b8b" opacity=".22"/>
+              <path d="M200 220 q-7 15 4 17" fill="none" stroke="#b9774c" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M150 236 C156 282 244 282 250 236 C246 292 154 292 150 236 Z" fill="#1d1530" opacity=".18"/>
+              <path class="m-closed" d="M184 252 q16 13 32 0" fill="none" stroke="#7a2e3a" stroke-width="4.5" stroke-linecap="round"/>
+              <g class="m-open"><ellipse cx="200" cy="255" rx="13" ry="10" fill="#4a1626"/><ellipse cx="200" cy="260" rx="8" ry="4" fill="#ff7a8a"/></g>
             </g>
-            <path d="M112 352 C104 366 110 384 126 388" fill="none" stroke="url(#hood)" stroke-width="26" stroke-linecap="round"/>
-            <rect x="118" y="336" width="164" height="96" rx="12" fill="url(#lid)" stroke="#00e5ff" stroke-opacity=".5" stroke-width="2"/>
-            <text class="screen-glow" x="200" y="394" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="30" fill="#00e5ff">&lt;/&gt;</text>
-            <rect x="96" y="428" width="208" height="12" rx="6" fill="#2a2752"/>
-            <circle cx="128" cy="394" r="14" fill="#e3a679"/>
-          </svg>
-        </div>
-        <div class="chip-float c1" aria-hidden="true"><i>⚡</i>Custom code</div>
-        <div class="chip-float c2" aria-hidden="true"><i>🛒</i>Shopify</div>
-        <div class="chip-float c3" aria-hidden="true"><i>🧩</i>WordPress</div>
-        <div class="chip-float c4" aria-hidden="true"><i>📱</i>Responsive</div>
-      </div>
-      <button class="btn btn-ghost speak" id="speakBtn" type="button">&#9654; Hear my intro</button>
+            <g class="wave">
+              <path d="M208 228 C236 210 248 178 250 150" fill="none" stroke="url(#jacket)" stroke-width="28" stroke-linecap="round"/>
+              <circle cx="252" cy="134" r="15" fill="#e3a679"/>
+              <path d="M243 123 v-15 M251 120 v-18 M259 122 v-15 M266 129 l8 -8" stroke="#e3a679" stroke-width="7" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+        <div class="chip-float s1" aria-hidden="true"><i>⚡</i>Custom code</div>
+        <div class="chip-float s2" aria-hidden="true"><i>🛒</i>Shopify</div>
+        <div class="chip-float s3" aria-hidden="true"><i>🧩</i>WordPress</div>
+        <div class="captions" id="captions" aria-live="polite"></div>
       </div>
     </div>
     <div class="scroll-hint" aria-hidden="true"></div>
@@ -570,57 +606,73 @@
     }
     if (!threeOk) canvas.style.display = 'none';
 
-    /* ---------- Talking avatar ---------- */
+    /* ---------- Introduce button ---------- */
     (() => {
       const lines = [
         "Hi! I'm Syed Muzamil Shah, a freelance web developer from Karachi.",
         "I build every kind of website: business sites, online stores, booking systems and full web apps.",
-        "Custom code, WordPress or Shopify. Fast, mobile-friendly and ready for Google.",
-        "Got a project in mind? Let's talk on WhatsApp!"
+        "Custom code, WordPress or Shopify. Fast on every phone and ready for Google.",
+        "Scroll down to try my live projects, and when you're ready, message me on WhatsApp."
       ];
-      const out = document.getElementById('sayText'), av = document.getElementById('avatar'), btn = document.getElementById('speakBtn');
-      if (!out || !av) return;
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let i = 0, timer = null, speaking = false;
-      const typeLine = (text, done) => {
-        clearTimeout(timer);
-        if (reduce) { out.textContent = text; done && setTimeout(done, 3500); return; }
-        let c = 0; av.classList.add('talking');
-        const step = () => {
-          out.textContent = text.slice(0, ++c);
-          if (c < text.length) timer = setTimeout(step, 32);
-          else { if (!speaking) av.classList.remove('talking'); done && (timer = setTimeout(done, 2600)); }
-        };
-        step();
-      };
-      const loop = () => { if (speaking) return; typeLine(lines[i], () => { i = (i + 1) % lines.length; loop(); }); };
-      setTimeout(loop, 900);
+      const btn = document.getElementById('introBtn'), scene = document.getElementById('scene');
+      const cap = document.getElementById('captions'), ring = document.getElementById('introRing');
+      const label = document.getElementById('introLabel'), icon = document.getElementById('introIcon');
+      if (!btn || !scene) return;
+      const PLAY = '<path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7Z"/>';
+      const STOP = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
+      const total = lines.join(' ').length;
       const synth = window.speechSynthesis;
-      if (!btn) return;
-      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { btn.hidden = true; return; }
-      const stopSpeech = () => { speaking = false; synth.cancel(); av.classList.remove('talking'); btn.innerHTML = '&#9654; Hear my intro'; i = 0; loop(); };
-      btn.addEventListener('click', () => {
-        if (speaking) { stopSpeech(); return; }
-        speaking = true; synth.cancel(); clearTimeout(timer);
-        btn.innerHTML = '&#9632; Stop';
+      let playing = false, timers = [], run = 0;
+      const setProgress = f => { ring.style.strokeDashoffset = String(1 - Math.max(0, Math.min(1, f))); };
+      const before = n => lines.slice(0, n).join(' ').length + (n ? 1 : 0);
+      const show = n => { cap.textContent = lines[n]; cap.classList.add('on'); scene.classList.add('talking'); };
+      const stop = () => {
+        playing = false; run++; timers.forEach(clearTimeout); timers = [];
+        try { synth && synth.cancel(); } catch (e) {}
+        scene.classList.remove('talking'); cap.classList.remove('on');
+        btn.classList.remove('playing'); btn.setAttribute('aria-pressed', 'false');
+        label.textContent = 'Introduce'; icon.innerHTML = PLAY; setProgress(0);
+      };
+      const timed = (id) => {           /* captions only, if the browser has no voice */
+        let t = 0;
+        lines.forEach((text, n) => {
+          const dur = Math.max(2600, text.length * 62);
+          timers.push(setTimeout(() => { if (id !== run) return; show(n); const t0 = Date.now();
+            const tick = () => { if (id !== run) return; setProgress((before(n) + text.length * Math.min(1, (Date.now() - t0) / dur)) / total); if (Date.now() - t0 < dur) timers.push(setTimeout(tick, 120)); };
+            tick(); }, t));
+          t += dur + 250;
+        });
+        timers.push(setTimeout(() => { if (id === run) stop(); }, t));
+      };
+      const spoken = (id) => {
         const voices = synth.getVoices();
-        const voice = voices.find(v => /en[-_](GB|US|IN)/i.test(v.lang) && /male|david|daniel|google uk english male|ravi/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang));
+        const voice = voices.find(v => /^en/i.test(v.lang) && /male|david|daniel|ravi|guy|george/i.test(v.name)) || voices.find(v => /^en[-_](GB|US|IN)/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        let started = false;
         lines.forEach((text, n) => {
           const u = new SpeechSynthesisUtterance(text);
           if (voice) u.voice = voice;
           u.rate = 1; u.pitch = 1;
-          u.onstart = () => { av.classList.add('talking'); typeLine(text); };
-          u.onend = () => { if (n === lines.length - 1) stopSpeech(); };
-          u.onerror = () => { if (n === lines.length - 1 || !speaking) stopSpeech(); };
+          u.onstart = () => { if (id !== run) return; started = true; show(n); setProgress(before(n) / total); };
+          u.onboundary = e => { if (id === run) setProgress((before(n) + (e.charIndex || 0)) / total); };
+          u.onend = () => { if (id !== run) return; setProgress((before(n) + text.length) / total); if (n === lines.length - 1) stop(); };
+          u.onerror = () => { if (id !== run) return; if (!started) { synth.cancel(); timed(id); started = true; } };
           synth.speak(u);
         });
+        timers.push(setTimeout(() => { if (id === run && !started) { synth.cancel(); timed(id); } }, 1500));
+      };
+      btn.addEventListener('click', () => {
+        if (playing) { stop(); return; }
+        stop(); playing = true; const id = run;
+        btn.classList.add('playing'); btn.setAttribute('aria-pressed', 'true');
+        label.textContent = 'Stop'; icon.innerHTML = STOP;
+        if (synth && typeof SpeechSynthesisUtterance !== 'undefined') spoken(id); else timed(id);
       });
     })();
 
     /* ---------- Typing roles ---------- */
     const roles = ['Full-Stack Web Developer', 'WordPress & Shopify Developer', 'E-commerce Website Builder', 'I build any website you need'];
     const typed = document.getElementById('typed');
-    if (!reduceMotion) {
+    if (typed && !reduceMotion) {
       let r = 0, c = roles[0].length, del = true;
       const tick = () => {
         const word = roles[r];
